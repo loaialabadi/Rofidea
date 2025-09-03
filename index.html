@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>روفيده | عسل برسيم وعسل شمار</title>
+  <meta name="description" content="متجر \"روفيده\" لعسل النحل الخام من منحلنا مباشرة: عسل برسيم وعسل شمار. طلب سريع عبر واتساب وتوصيل لمعظم المحافظات." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --amber:#f59e0b;--amber-600:#d97706;--bg:#fffdf7;--ink:#0f172a;--muted:#475569;--card:#ffffff;--line:#efe7cf;--ok:#16a34a;--danger:#dc2626;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#fffaf0,#fff); color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:0 16px}
+    /* Header */
+    .header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(8px);background-color:#ffffffcc;border-bottom:1px solid var(--line);z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900}
+    .brand .logo{font-size:28px;}
+    .brand .name{font-size:20px}
+    .nav-links{display:none;gap:18px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:14px;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--amber);color:#fff;border-color:var(--amber)}
+    .btn.primary:hover{background:var(--amber-600)}
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;top:-8px;left:-8px;background:#fff;color:var(--amber-600);border:1px solid var(--line);padding:0 6px;border-radius:999px;font-size:12px;font-weight:800}
+    /* Hero */
+    .hero{padding:42px 0 24px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .hero h1{font-size:34px;line-height:1.25;margin:0 0 12px;font-weight:900}
+    .hero p{color:var(--muted);line-height:1.9;margin:0 0 16px}
+    .hero .points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;color:#0b3b21}
+    .card-spot{aspect-ratio:1/1;border-radius:28px;background:radial-gradient(60% 60% at 50% 40%, #fff 0%, #fff6 40%, #ffe9b5 100%);display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--amber-600);background:#fffbeb;padding:8px 10px;border-radius:12px;color:#7c2d12;font-weight:700}
+    /* Products */
+    .section{padding:32px 0}
+    .section h2{font-size:26px;margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .product{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+    .product .meta{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .chip{font-size:12px;background:#fffbeb;border:1px solid var(--line);padding:4px 8px;border-radius:10px;color:#854d0e}
+    .muted{color:var(--muted)}
+    .sizes{display:flex;flex-wrap:wrap;gap:8px}
+    .size{padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+    .size.active{border-color:var(--amber-600);background:#fff7ed}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:900}
+    /* Cart Drawer */
+    .drawer{position:fixed;inset:0;display:none}
+    .drawer.show{display:block}
+    .backdrop{position:absolute;inset:0;background:#0006}
+    .panel{position:absolute;inset-block:0;left:0;width:min(92vw,420px);background:#fff;border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px}
+    .cart-items{display:flex;flex-direction:column;gap:10px;overflow:auto}
+    .item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:10px;border-radius:12px}
+    .item .controls{display:flex;align-items:center;gap:8px}
+    .danger{color:#991b1b}
+    /* Footer */
+    footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted)}
+    /* Responsive */
+    @media (max-width:900px){
+      .nav-links{display:none}
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="الرجوع للأعلى">
+        <span class="logo" aria-hidden>🐝</span>
+        <span class="name">روفيده</span>
+      </a>
+      <nav class="nav-links" aria-label="روابط">
+        <a href="#products">المنتجات</a>
+        <a href="#benefits">فوائد العسل</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+      <button class="btn cart-btn" id="openCart" aria-label="فتح السلة">
+        🛒 السلة <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>عسل نحل خام من منحلنا إلى بيتك — روفيده 🍯</h1>
+          <p>نوفر أجود أنواع العسل المصري <b>البرسيم</b> و<b>الشمار</b>، مُصفّى على البارد للحفاظ على الإنزيمات والفوائد الطبيعية. تعبئة نظيفة وجودة موثوقة.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0">
+            <a href="#products" class="btn primary">تصفّح المنتجات</a>
+            <a href="#contact" class="btn">اتصل بنا</a>
+          </div>
+          <div class="points">
+            <div>✅ عسل خام 100%</div>
+            <div>✅ توصيل لمعظم محافظات مصر</div>
+            <div>✅ استرجاع خلال 7 أيام للعبوة المغلقة</div>
+            <div>✅ دفع عند الاستلام/تحويل</div>
+          </div>
+        </div>
+        <div>
+          <div class="card-spot">
+            <div style="width:210px;height:210px;border-radius:999px;background:#fff;border:6px solid #fde68a;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px #0001">
+              <div style="font-size:80px">🍯</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <span class="badge">شحن خلال 24–48 ساعة</span>
+            <span class="badge">تجربة تذوق متاحة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="container">
+        <h2>المنتجات</h2>
+        <div class="grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section id="benefits" class="section" style="background:#fffbeb">
+      <div class="container">
+        <h2>فوائد العسل بإيجاز</h2>
+        <ul class="muted" style="line-height:2">
+          <li>مصدر طبيعي للطاقة ومضادات الأكسدة.</li>
+          <li>قد يساعد على تهدئة الحلق والسعال الخفيف.</li>
+          <li>بديل مُحَلٍّ أنظف من السكر المُكرر عند الاستخدام المعتدل.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>التواصل والطلب</h2>
+        <p class="muted">لطلب سريع عبر واتساب اضغط الزر داخل السلة بعد إضافة المنتجات. أو تواصل معنا مباشرة:</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn primary" id="waDirect" href="#">واتساب مباشر</a>
+          <a class="btn" href="tel:201009999999">📞 201009999999+</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> روفيده — كل الحقوق محفوظة</div>
+      <div class="muted">صنع بحُب 🐝</div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="backdrop" id="closeDrawer" aria-label="إغلاق"></div>
+    <aside class="panel" role="dialog" aria-label="سلة المشتريات">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 style="margin:0;font-size:20px">سلة روفيده</h3>
+        <button class="btn" id="closeDrawerBtn">إغلاق</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between">
+        <div>الإجمالي: <b id="cartTotal">0</b> EGP</div>
+        <a id="checkoutWA" class="btn primary" target="_blank">إتمام عبر واتساب</a>
+      </div>
+      <small class="muted">أضِف الاسم والعنوان في رسالة واتساب لإتمام الطلب.</small>
+    </aside>
+  </div>
+
+  <script>
+    // بيانات المنتجات (عدّل الأسعار والأحجام كما تريد)
+    const PRODUCTS = [
+      {
+        id: 'clover',
+        name: 'عسل برسيم',
+        subtitle: 'طعم خفيف ومتوازن – مناسب للتحلية اليومية',
+        description: 'عسل خام من أزهار البرسيم المصرية، مُصفّى على البارد للحفاظ على الإنزيمات.',
+        prices: [
+          { size: '250 جم', price: 170 },
+          { size: '500 جم', price: 300 },
+          { size: '1 كجم', price: 560 },
+        ],
+        badge: 'الأكثر طلبًا',
+      },
+      {
+        id: 'fennel',
+        name: 'عسل شَمّار (شِمار)',
+        subtitle: 'نكهة عطرية ولمسة أعشاب طبيعية',
+        description: 'عسل خام من رحيق أزهار الشمار، قوام غني ونكهة فريدة.',
+        prices: [
+          { size: '250 جم', price: 190 },
+          { size: '500 جم', price: 340 },
+          { size: '1 كجم', price: 620 },
+        ],
+        badge: 'جديد',
+      },
+    ];
+
+    // إعدادات عامة
+    const PHONE = '201009999999'; // ← عدّل رقم واتساب (بدون +)
+
+    // عناصر DOM
+    const grid = document.getElementById('productsGrid');
+    const drawer = document.getElementById('drawer');
+    const openCart = document.getElementById('openCart');
+    const closeDrawer = document.getElementById('closeDrawer');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutWA = document.getElementById('checkoutWA');
+    const cartCount = document.getElementById('cartCount');
+    const waDirect = document.getElementById('waDirect');
+
+    //السنة في الفوتر
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // حالة السلة
+    let CART = [];
+
+    function renderProducts(){
+      grid.innerHTML = '';
+      PRODUCTS.forEach(p => {
+        const defaultSize = p.prices[0].size;
+        const article = document.createElement('article');
+        article.className = 'product';
+        article.innerHTML = `
+          <div class="meta">
+            <div>
+              <h3 style="margin:0 0 4px">${p.name}</h3>
+              <div class="muted" style="font-size:14px">${p.subtitle}</div>
+            </div>
+            <span class="chip">${p.badge || ''}</span>
+          </div>
+          <p class="muted" style="margin:6px 0 10px">${p.description}</p>
+          <div class="sizes" role="listbox" aria-label="الأحجام">
+            ${p.prices.map((x,i)=>`<button class="size ${i===0?'active':''}" data-size="${x.size}" data-id="${p.id}">${x.size}</button>`).join('')}
+          </div>
+          <div class="price-row">
+            <div class="muted">السعر: <b data-price="${p.id}">${p.prices[0].price}</b> EGP</div>
+            <button class="btn primary" data-add="${p.id}">إضافة للسلة</button>
+          </div>
+        `;
+        grid.appendChild(article);
+      });
+
+      // تفعيل اختيار الأحجام
+      grid.querySelectorAll('.size').forEach(btn => {
+        btn.addEventListener('click', (e)=>{
+          const id = btn.dataset.id;
+          const size = btn.dataset.size;
+          // إزالة active من أحجام نفس المنتج
+          const siblings = [...btn.parentElement.querySelectorAll('.size')];
+          siblings.forEach(s=>s.classList.remove('active'));
+          btn.classList.add('active');
+          // تحديث السعر المعروض
+          const product = PRODUCTS.find(p=>p.id===id);
+          const price = product.prices.find(x=>x.size===size).price;
+          const priceEl = grid.querySelector(`[data-price="${id}"]`);
+          if(priceEl) priceEl.textContent = price;
+          // تخزين الاختيار الافتراضي (اختياري)
+          btn.parentElement.dataset.selected = size;
+        });
+      });
+
+      // أزرار إضافة للسلة
+      grid.querySelectorAll('[data-add]').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          const id = btn.dataset.add;
+          const product = PRODUCTS.find(p=>p.id===id);
+          const sizesRow = btn.parentElement.previousElementSibling; // .sizes
+          const selectedBtn = sizesRow.querySelector('.size.active');
+          const size = selectedBtn ? selectedBtn.dataset.size : product.prices[0].size;
+          const price = product.prices.find(x=>x.size===size).price;
+
+          // تحقق: هل العنصر موجود بنفس المقاس؟
+          const key = id + '|' + size;
+          const existing = CART.find(i=> (i.id+'|'+i.size)===key);
+          if(existing){ existing.qty += 1; }
+          else { CART.push({ id, name: product.name, size, price, qty: 1 }); }
+          updateCartUI();
+          openDrawer();
+        });
+      });
+    }
+
+    function updateCartUI(){
+      // عدد العناصر
+      const count = CART.reduce((s,i)=>s+i.qty,0);
+      cartCount.textContent = count;
+
+      // قائمة العناصر
+      cartItems.innerHTML = '';
+      CART.forEach((i,idx)=>{
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700">${i.name} — ${i.size}</div>
+            <div class="muted">${i.price} EGP</div>
+          </div>
+          <div class="controls">
+            <button aria-label="إنقاص" data-dec="${idx}">−</button>
+            <span>${i.qty}</span>
+            <button aria-label="زيادة" data-inc="${idx}">+</button>
+            <button aria-label="حذف" data-del="${idx}" class="btn" style="padding:6px 10px">حذف</button>
+          </div>
+        `;
+        cartItems.appendChild(row);
+      });
+
+      // الإجمالي
+      const total = CART.reduce((s,i)=> s + (i.price * i.qty), 0);
+      cartTotal.textContent = total;
+
+      // روابط التحكم
+      cartItems.querySelectorAll('[data-inc]').forEach(b=> b.addEventListener('click',()=>{ CART[b.dataset.inc].qty++; updateCartUI(); }));
+      cartItems.querySelectorAll('[data-dec]').forEach(b=> b.addEventListener('click',()=>{ CART[b.dataset.dec].qty = Math.max(1, CART[b.dataset.dec].qty-1); updateCartUI(); }));
+      cartItems.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click',()=>{ CART.splice(b.dataset.del,1); updateCartUI(); }));
+
+      // زر واتساب
+      checkoutWA.href = buildWALink();
+      waDirect.href = `https://wa.me/${PHONE}`;
+    }
+
+    function buildWALink(){
+      const lines = CART.map(i=>`• ${i.name} (${i.size}) × ${i.qty} = ${i.price * i.qty} EGP`).join('\n');
+      const total = CART.reduce((s,i)=> s + (i.price * i.qty), 0);
+      const text = `مرحبًا، أود تأكيد طلب من متجر روفيده:\n${lines}\n—\nالإجمالي: ${total} EGP\nالاسم: \nالعنوان: \nملاحظات:`;
+      return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+    }
+
+    function openDrawer(){ drawer.classList.add('show'); drawer.setAttribute('aria-hidden','false'); }
+    function closeDrawerFn(){ drawer.classList.remove('show'); drawer.setAttribute('aria-hidden','true'); }
+
+    openCart.addEventListener('click', openDrawer);
+    closeDrawer.addEventListener('click', closeDrawerFn);
+    closeDrawerBtn.addEventListener('click', closeDrawerFn);
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
